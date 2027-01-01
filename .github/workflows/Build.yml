@@ -17,14 +17,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # 64 位 x86
+          # 64 位 x86，固定为当前 OpenWrt 最新稳定版 SDK
           - arch: x86_64
-            sdk: openwrt-25.12
+            sdk: openwrt-25.12.7
 
           # 32 位 x86（OpenWrt 包架构名通常为 i386_pentium4）
           # 如果不需要 32 位，删掉这一项即可
           #- arch: i386_pentium4
-          #  sdk: openwrt-25.12
+          #  sdk: openwrt-25.12.7
 
     steps:
       - name: Checkout
