@@ -35,18 +35,29 @@ jobs:
       - name: Inject build number into PKG_RELEASE
         run: |
           set -e
-          files=$(grep -rl --include='Makefile' '^PKG_NAME:=luci-app-poweroffdevice' . || true)
-          if [ -z "$files" ]; then
+          # 优先按路径定位，其次按内容定位；避免依赖 PKG_NAME 的具体写法
+          f="$(find . -type f -name Makefile | grep -E 'luci-app-poweroffdevice|poweroffdevice' | head -n 1 || true)"
+          if [ -z "$f" ]; then
+            f="$(grep -rliE --exclude-dir=.git --include=Makefile 'luci-app-poweroffdevice|poweroffdevice|LUCI_TITLE.*PowerOff' . | head -n 1 || true)"
+          fi
+          if [ -z "$f" ]; then
             echo "Makefile for luci-app-poweroffdevice not found" >&2
+            find . -type f -name Makefile -print >&2
             exit 1
           fi
-          for f in $files; do
-            if grep -q '^PKG_RELEASE' "$f"; then
-              sed -i -E "s/^PKG_RELEASE:=.*/PKG_RELEASE:=${{ github.run_number }}/" "$f"
+
+          echo "Using Makefile: $f"
+          if grep -qE '^[[:space:]]*PKG_RELEASE[[:space:]]*[:?+]?=' "$f"; then
+            sed -i -E "s|^[[:space:]]*PKG_RELEASE[[:space:]]*[:?+]?=.*|PKG_RELEASE:=${{ github.run_number }}|" "$f"
+          else
+            if grep -qE '^[[:space:]]*include[[:space:]]+.*(luci\.mk|package\.mk)' "$f"; then
+              sed -i -E "0,/^[[:space:]]*include[[:space:]]+.*(luci\.mk|package\.mk)/s||PKG_RELEASE:=${{ github.run_number }}\n&|" "$f"
             else
               printf '\nPKG_RELEASE:=${{ github.run_number }}\n' >> "$f"
             fi
-          done
+          fi
+
+          grep -nE '^[[:space:]]*PKG_RELEASE' "$f"
 
       - name: Build packages
         uses: sbwml/openwrt-gh-action-sdk@go1.25
