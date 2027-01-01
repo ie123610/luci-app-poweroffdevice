@@ -60,12 +60,19 @@ return view.extend({
 				status.appendChild(nodes[i]);
 		}
 
+		function setError(msg) {
+			setStatus([
+				E('p', { 'class': 'alert-message error' }, _('Execution failed')),
+				E('p', { 'class': 'alert-message error' }, msg)
+			]);
+		}
+
 		return fs.exec('/sbin/poweroff').then(function(res) {
 			if (res && res.code == 0) {
-				setStatus([
-					E('p', {}, _('Power off requested.')),
-					E('p', {}, _('The device may have powered off. If not, check manually.'))
-				]);
+				status.insertBefore(
+					E('p', { 'class': 'alert-message info' }, _('Power off requested.')),
+					status.firstChild
+				);
 				return;
 			}
 
@@ -76,16 +83,10 @@ return view.extend({
 			if (!msg)
 				msg = _('Unknown error');
 
-			setStatus([
-				E('p', { 'class': 'alert-message error' }, _('Execution failed')),
-				E('p', {}, msg)
-			]);
+			setError(msg);
 		}).catch(function(e) {
 			var msg = (e && e.message) ? e.message : String(e);
-			setStatus([
-				E('p', { 'class': 'alert-message error' }, _('Execution failed')),
-				E('p', {}, msg)
-			]);
+			setError(msg);
 		});
 	},
 
