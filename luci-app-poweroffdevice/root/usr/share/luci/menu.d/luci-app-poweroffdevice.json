@@ -1,6 +1,6 @@
 {
   "admin/system/poweroffdevice": {
-    "title": "Poweroff",
+    "title": "PowerOff",
     "order": 91,
     "action": {
       "type": "view",

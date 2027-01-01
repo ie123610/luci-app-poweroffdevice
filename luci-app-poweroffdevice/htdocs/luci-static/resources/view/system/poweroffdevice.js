@@ -21,7 +21,7 @@ return view.extend({
 
 	handlePowerOff: function() {
 		return ui.showModal(_('PowerOff Device'), [
-			E('p', {}, _('WARNING: Power off might result in a reboot on a device which not support power off.')),
+			E('p', { 'class': 'alert-message warning' }, _('WARNING: Power off might result in a reboot on a device which not support power off.')),
 			E('div', { 'class': 'right' }, [
 				E('button', {
 					'class': 'btn',
