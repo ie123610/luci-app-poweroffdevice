@@ -32,6 +32,22 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Inject build number into PKG_RELEASE
+        run: |
+          set -e
+          files=$(grep -rl --include='Makefile' '^PKG_NAME:=luci-app-poweroffdevice' . || true)
+          if [ -z "$files" ]; then
+            echo "Makefile for luci-app-poweroffdevice not found" >&2
+            exit 1
+          fi
+          for f in $files; do
+            if grep -q '^PKG_RELEASE' "$f"; then
+              sed -i -E "s/^PKG_RELEASE:=.*/PKG_RELEASE:=${{ github.run_number }}/" "$f"
+            else
+              printf '\nPKG_RELEASE:=${{ github.run_number }}\n' >> "$f"
+            fi
+          done
+
       - name: Build packages
         uses: sbwml/openwrt-gh-action-sdk@go1.25
         env:
@@ -43,32 +59,20 @@ jobs:
       - name: Upload APK artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ matrix.arch }}-${{ matrix.sdk }}
+          name: ${{ github.event.repository.name }}-${{ matrix.sdk }}-${{ github.run_number }}
           path: |
             bin/packages/${{ matrix.arch }}/packages_ci/*.apk
           if-no-files-found: error
 
-      - name: Create release archive
-        run: |
-          mkdir -p release
-          tar -zcvf release/${{ matrix.sdk }}-${{ matrix.arch }}.tar.gz \
-            -C bin/packages/${{ matrix.arch }}/ packages_ci
-
-      - name: Upload release archive artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: release-${{ matrix.arch }}-${{ matrix.sdk }}
-          path: release/${{ matrix.sdk }}-${{ matrix.arch }}.tar.gz
-          if-no-files-found: error
-
-      - name: Upload to release
-        if: startsWith(github.ref, 'refs/tags/')
-        uses: ncipollo/release-action@v1
-        with:
-          name: ${{ github.ref_name }}
-          tag: ${{ github.ref_name }}
-          token: ${{ secrets.GITHUB_TOKEN }}
-          allowUpdates: true
-          replacesArtifacts: true
-          prerelease: false
-          artifacts: release/${{ matrix.sdk }}-${{ matrix.arch }}.tar.gz
+      # 暂时注释掉 Release 上传环节
+      # - name: Upload to release
+      #   if: startsWith(github.ref, 'refs/tags/')
+      #   uses: ncipollo/release-action@v1
+      #   with:
+      #     name: ${{ github.ref_name }}
+      #     tag: ${{ github.ref_name }}
+      #     token: ${{ secrets.GITHUB_TOKEN }}
+      #     allowUpdates: true
+      #     replacesArtifacts: true
+      #     prerelease: false
+      #     artifacts: release/${{ matrix.sdk }}-${{ matrix.arch }}.tar.gz
