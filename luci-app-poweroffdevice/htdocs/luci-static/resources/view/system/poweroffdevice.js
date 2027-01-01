@@ -6,22 +6,22 @@
 return view.extend({
 	render: function() {
 		var body = E([
-			E('h2', {}, _('PowerOff')),
-			E('p', {}, _('Turn off the power to the device you are using'))
+			E('h2', {}, _('Power Off')),
+			E('p', {}, _('Turns off the power to your device'))
 		]);
 
 		body.appendChild(E('hr'));
 		body.appendChild(E('button', {
 			'class': 'cbi-button cbi-button-action important',
 			'click': ui.createHandlerFn(this, 'handlePowerOff')
-		}, _('Perform Power Off')));
+		}, _('Perform power off')));
 
 		return body;
 	},
 
 	handlePowerOff: function() {
-		return ui.showModal(_('PowerOff Device'), [
-			E('p', { 'class': 'alert-message warning' }, _('WARNING: Power off might result in a reboot on a device which not support power off.')),
+		return ui.showModal(_('Power off device'), [
+			E('p', { 'class': 'alert-message warning' }, _('Warning: Power off might result in a reboot on devices that do not support power off.')),
 			E('div', { 'class': 'right' }, [
 				E('button', {
 					'class': 'btn',
@@ -40,10 +40,10 @@ return view.extend({
 		ui.hideModal();
 
 		var status = E('div', {}, [
-			E('p', {}, _('The device may have powered off. If not, check manually.'))
+			E('p', {}, _('Requesting power off…'))
 		]);
 
-		ui.showModal(_('PowerOffing...'), [
+		ui.showModal(_('Powering off…'), [
 			status,
 			E('div', { 'class': 'right' }, [
 				E('button', {
@@ -53,26 +53,14 @@ return view.extend({
 			])
 		]);
 
-		function setStatus(nodes) {
-			while (status.firstChild)
-				status.removeChild(status.firstChild);
-			for (var i = 0; i < nodes.length; i++)
-				status.appendChild(nodes[i]);
-		}
-
-		function setError(msg) {
-			setStatus([
-				E('p', { 'class': 'alert-message error' }, _('Execution failed')),
-				E('p', { 'class': 'alert-message error' }, msg)
-			]);
+		function appendError(msg) {
+			status.appendChild(E('p', { 'class': 'alert-message error' }, _('Execution failed')));
+			status.appendChild(E('p', { 'class': 'alert-message error' }, msg));
 		}
 
 		return fs.exec('/sbin/poweroff').then(function(res) {
 			if (res && res.code == 0) {
-				status.insertBefore(
-					E('p', { 'class': 'alert-message info' }, _('Power off requested.')),
-					status.firstChild
-				);
+				status.appendChild(E('p', { 'class': 'alert-message info' }, _('Power off requested.')));
 				return;
 			}
 
@@ -83,10 +71,10 @@ return view.extend({
 			if (!msg)
 				msg = _('Unknown error');
 
-			setError(msg);
+			appendError(msg);
 		}).catch(function(e) {
 			var msg = (e && e.message) ? e.message : String(e);
-			setError(msg);
+			appendError(msg);
 		});
 	},
 
