@@ -3,45 +3,36 @@
 # routers are listed at https://github.com/sirpdboy/luci-app-poweroffdevice
 # This is free software, licensed under the GNU General Public License v3.
 
-msgid "Poweroff"
+msgid "PowerOff"
 msgstr "关机"
 
-msgid "Powers off the operating system of your device"
-msgstr "关闭设备的操作系统"
+msgid "PowerOff Device"
+msgstr "设备关机"
 
-msgid "Warning: There are unsaved changes that will get lost on poweroff!"
-msgstr "警告：有未保存的更改，关机后将丢失！"
-
-msgid "Perform poweroff"
+msgid "Perform Power Off"
 msgstr "执行关机"
 
-msgid "Confirm Poweroff"
-msgstr "确认关机"
+msgid "Turn off the power to the device you are using"
+msgstr "关闭您正在使用的设备的电源"
 
-msgid "This will immediately power off the device. Unsaved changes will be lost, and the device will need to be manually turned on again."
-msgstr "此操作将立即关闭设备电源。未保存的更改将丢失，且设备需要手动重新开机。"
+msgid "WARNING: Power off might result in a reboot on a device which not support power off."
+msgstr "警告：对于不支持关机的设备，关机可能会导致重新启动." 
 
-msgid "Cancel"
-msgstr "取消"
+msgid "PowerOffing..."
+msgstr "正在关机..."
 
-msgid "Continue"
-msgstr "继续"
+msgid "Device shutdown complete!"
+msgstr "设备关机完毕!"
 
-msgid "The poweroff command failed with code %d"
-msgstr "关机命令失败，返回码 %d"
-
-msgid "Powering off…"
-msgstr "正在关机…"
-
-msgid "Waiting for device to power off..."
-msgstr "等待设备关机..."
-
-msgid "Device still on? You may need to power it off manually."
-msgstr "设备仍运行？你可能需要手动断电。"
-
-msgid "Poweroff failed"
+msgid "PowerOff failed"
 msgstr "关机失败"
 
-msgid "Error"
-msgstr "错误"
+msgid "The device is shutting down..."
+msgstr "设备正在关闭..."
+
+msgid "The device may have powered off. If not, check manually."
+msgstr "设备已断电。如果没有，请手动操作。"
+
+msgid "Confirm"
+msgstr "确认"
 
