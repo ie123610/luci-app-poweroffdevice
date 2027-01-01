@@ -21,7 +21,10 @@ return view.extend({
 
 	handlePowerOff: function() {
 		return ui.showModal(_('Power off device'), [
-			E('p', { 'class': 'alert-message warning' }, _('Warning: Power off might result in a reboot on devices that do not support power off.')),
+			E('div', { 'class': 'alert-message warning' }, [
+				E('p', {}, _('Warning: Power off will make the device unreachable until it is manually turned on again.')),
+				E('p', {}, _('On devices that do not support power off, it may reboot instead.'))
+			]),
 			E('div', { 'class': 'right' }, [
 				E('button', {
 					'class': 'btn',
@@ -54,8 +57,10 @@ return view.extend({
 		]);
 
 		function appendError(msg) {
-			status.appendChild(E('p', { 'class': 'alert-message error' }, _('Execution failed')));
-			status.appendChild(E('p', { 'class': 'alert-message error' }, msg));
+			status.appendChild(E('div', { 'class': 'alert-message error' }, [
+				E('p', {}, _('Execution failed')),
+				E('p', {}, msg)
+			]));
 		}
 
 		return fs.exec('/sbin/poweroff').then(function(res) {
