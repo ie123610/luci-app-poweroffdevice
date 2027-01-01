@@ -23,8 +23,8 @@ jobs:
 
           # 32 位 x86（OpenWrt 包架构名通常为 i386_pentium4）
           # 如果不需要 32 位，删掉这一项即可
-          - arch: i386_pentium4
-            sdk: openwrt-25.12
+          #- arch: i386_pentium4
+          #  sdk: openwrt-25.12
 
     steps:
       - name: Checkout
