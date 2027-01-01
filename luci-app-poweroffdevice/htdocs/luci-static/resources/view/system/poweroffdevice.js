@@ -40,8 +40,13 @@ return view.extend({
 		ui.hideModal();
 
 		ui.showModal(_('PowerOffing...'), [
-			E('p', { 'class': 'spinning' }, _('The device is shutting down...')),
-			E('p', {}, _('The device may have powered off. If not, check manually.'))
+			E('p', {}, _('The device may have powered off. If not, check manually.')),
+			E('div', { 'class': 'right' }, [
+				E('button', {
+					'class': 'btn',
+					'click': ui.hideModal
+				}, _('OK'))
+			])
 		]);
 
 		return fs.exec('/sbin/poweroff').catch(function(e) {
