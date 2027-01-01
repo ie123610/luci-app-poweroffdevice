@@ -1,10 +1,13 @@
 {
-    "admin/system/poweroffdevice": {
-        "title": "PowerOff",
-        "order": 99,
-        "action": {
-            "type": "view",
-            "path": "system/poweroffdevice"
-        }
+  "admin/system/poweroffdevice": {
+    "title": "Poweroff",
+    "order": 91,
+    "action": {
+      "type": "view",
+      "path": "system/poweroffdevice"
+    },
+    "depends": {
+      "acl": [ "luci-app-poweroffdevice" ]
     }
+  }
 }
