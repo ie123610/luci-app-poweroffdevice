@@ -39,8 +39,12 @@ return view.extend({
 	handlePowerOffConfirm: function() {
 		ui.hideModal();
 
+		var status = E('div', {}, [
+			E('p', {}, _('The device may have powered off. If not, check manually.'))
+		]);
+
 		ui.showModal(_('PowerOffing...'), [
-			E('p', {}, _('The device may have powered off. If not, check manually.')),
+			status,
 			E('div', { 'class': 'right' }, [
 				E('button', {
 					'class': 'btn',
@@ -49,9 +53,39 @@ return view.extend({
 			])
 		]);
 
-		return fs.exec('/sbin/poweroff').catch(function(e) {
-			ui.hideModal();
-			ui.addNotification(null, E('p', {}, _('PowerOff failed')));
+		function setStatus(nodes) {
+			while (status.firstChild)
+				status.removeChild(status.firstChild);
+			for (var i = 0; i < nodes.length; i++)
+				status.appendChild(nodes[i]);
+		}
+
+		return fs.exec('/sbin/poweroff').then(function(res) {
+			if (res && res.code == 0) {
+				setStatus([
+					E('p', {}, _('Power off requested.')),
+					E('p', {}, _('The device may have powered off. If not, check manually.'))
+				]);
+				return;
+			}
+
+			var out = res ? (res.stderr || res.stdout || '') : '';
+			var msg = out.trim();
+			if (!msg && res)
+				msg = _('Exit code: %d').format(res.code);
+			if (!msg)
+				msg = _('Unknown error');
+
+			setStatus([
+				E('p', { 'class': 'alert-message error' }, _('Execution failed')),
+				E('p', {}, msg)
+			]);
+		}).catch(function(e) {
+			var msg = (e && e.message) ? e.message : String(e);
+			setStatus([
+				E('p', { 'class': 'alert-message error' }, _('Execution failed')),
+				E('p', {}, msg)
+			]);
 		});
 	},
 
