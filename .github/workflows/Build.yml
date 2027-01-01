@@ -17,16 +17,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # 64 位 x86，固定为当前 OpenWrt 最新稳定版 SDK
+          # 64 位 x86
           - arch: x86_64
-            sdk: 
-               - openwrt-24.10
-               - SNAPSHOT
-               
+            sdk: openwrt-25.12
+
           # 32 位 x86（OpenWrt 包架构名通常为 i386_pentium4）
           # 如果不需要 32 位，删掉这一项即可
           #- arch: i386_pentium4
-          #  sdk: openwrt-25.12.7
+          #  sdk: openwrt-25.12
 
     steps:
       - name: Checkout
@@ -47,7 +45,6 @@ jobs:
             find . -type f -name Makefile -print >&2
             exit 1
           fi
-
           echo "Using Makefile: $f"
           if grep -qE '^[[:space:]]*PKG_RELEASE[[:space:]]*[:?+]?=' "$f"; then
             sed -i -E "s|^[[:space:]]*PKG_RELEASE[[:space:]]*[:?+]?=.*|PKG_RELEASE:=${{ github.run_number }}|" "$f"
@@ -58,9 +55,7 @@ jobs:
               printf '\nPKG_RELEASE:=${{ github.run_number }}\n' >> "$f"
             fi
           fi
-
           grep -nE '^[[:space:]]*PKG_RELEASE' "$f"
-
       - name: Build packages
         uses: sbwml/openwrt-gh-action-sdk@go1.25
         env:
