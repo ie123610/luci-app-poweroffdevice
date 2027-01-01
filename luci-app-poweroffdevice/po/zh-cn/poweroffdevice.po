@@ -3,36 +3,38 @@
 # routers are listed at https://github.com/sirpdboy/luci-app-poweroffdevice
 # This is free software, licensed under the GNU General Public License v3.
 
-msgid "PowerOff"
+msgid "Power Off"
 msgstr "关机"
 
-msgid "PowerOff Device"
-msgstr "设备关机"
+msgid "Turns off the power to your device"
+msgstr "关闭设备的电源"
 
-msgid "Perform Power Off"
+msgid "Perform power off"
 msgstr "执行关机"
 
-msgid "Turn off the power to the device you are using"
-msgstr "关闭您正在使用的设备的电源"
+msgid "Power off device"
+msgstr "关闭设备"
 
-msgid "WARNING: Power off might result in a reboot on a device which not support power off."
-msgstr "警告：对于不支持关机的设备，关机可能会导致重新启动." 
+msgid "Warning: Power off will make the device unreachable until it is manually turned on again."
+msgstr "警告：关机后设备将无法访问，直到手动重新开机。"
 
-msgid "PowerOffing..."
-msgstr "正在关机..."
+msgid "On devices that do not support power off, it may reboot instead."
+msgstr "对于不支持关机的设备，可能会改为重启。"
 
-msgid "Device shutdown complete!"
-msgstr "设备关机完毕!"
+msgid "Requesting power off…"
+msgstr "正在请求关机…"
 
-msgid "PowerOff failed"
-msgstr "关机失败"
+msgid "Powering off…"
+msgstr "正在关机…"
 
-msgid "The device is shutting down..."
-msgstr "设备正在关闭..."
+msgid "Execution failed"
+msgstr "执行失败"
 
-msgid "The device may have powered off. If not, check manually."
-msgstr "设备已断电。如果没有，请手动操作。"
+msgid "Power off requested."
+msgstr "已请求关机"
 
-msgid "Confirm"
-msgstr "确认"
+msgid "Exit code: %d"
+msgstr "退出码：%d"
 
+msgid "Unknown error"
+msgstr "未知错误"
