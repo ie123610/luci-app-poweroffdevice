@@ -1,3 +1,8 @@
+# 
+# provides Web UI to shut down (power off) your device. 
+# routers are listed at https://github.com/sirpdboy/luci-app-poweroffdevice
+# This is free software, licensed under the GNU General Public License v3.
+
 msgid "PowerOff"
 msgstr "关机"
 
@@ -39,3 +44,6 @@ msgstr "关机中"
 
 msgid "The device should power off within a few seconds. If the device remains on, you may need to perform a manual shutdown."
 msgstr "设备应在几秒钟内关闭。如果设备保持开启状态，您可能需要执行手动关机"
+
+
+
