@@ -45,7 +45,6 @@ jobs:
             find . -type f -name Makefile -print >&2
             exit 1
           fi
-
           echo "Using Makefile: $f"
           if grep -qE '^[[:space:]]*PKG_RELEASE[[:space:]]*[:?+]?=' "$f"; then
             sed -i -E "s|^[[:space:]]*PKG_RELEASE[[:space:]]*[:?+]?=.*|PKG_RELEASE:=${{ github.run_number }}|" "$f"
@@ -56,9 +55,7 @@ jobs:
               printf '\nPKG_RELEASE:=${{ github.run_number }}\n' >> "$f"
             fi
           fi
-
           grep -nE '^[[:space:]]*PKG_RELEASE' "$f"
-
       - name: Build packages
         uses: sbwml/openwrt-gh-action-sdk@go1.25
         env:
