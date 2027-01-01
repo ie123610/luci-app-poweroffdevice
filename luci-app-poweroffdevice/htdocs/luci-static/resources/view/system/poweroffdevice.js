@@ -31,7 +31,7 @@ return view.extend({
 				E('button', {
 					'class': 'btn cbi-button-action important',
 					'click': ui.createHandlerFn(this, 'handlePowerOffConfirm')
-				}, _('Confirm'))
+				}, _('Continue'))
 			])
 		]);
 	},
