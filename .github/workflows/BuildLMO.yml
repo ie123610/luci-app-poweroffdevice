@@ -1,0 +1,56 @@
+name: Build LMO
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build-lmo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential zlib1g-dev
+
+      - name: Clone OpenWrt LuCI
+        run: |
+          git clone --depth 1 https://github.com/openwrt/luci.git /tmp/luci
+
+      - name: Build po2lmo
+        run: |
+          set -e
+          cd /tmp/luci/modules/luci-base/src
+          make po2lmo
+          ls -l po2lmo
+
+      - name: Compile .po files to .lmo
+        run: |
+          set -e
+          mkdir -p out
+
+          mapfile -t PO_FILES < <(find . -path '*/po/zh_Hans/*.po' -type f | sort)
+          if [ "${#PO_FILES[@]}" -eq 0 ]; then
+            echo "No po/zh_Hans/*.po files found" >&2
+            find . -type f -name '*.po' -print >&2
+            exit 1
+          fi
+
+          for po in "${PO_FILES[@]}"; do
+            base="$(basename "$po" .po)"
+            echo "Compiling: $po -> out/${base}.zh-cn.lmo"
+            /tmp/luci/modules/luci-base/src/po2lmo "$po" "out/${base}.zh-cn.lmo"
+          done
+
+          echo "Generated LMO files:"
+          ls -l out
+
+      - name: Upload LMO artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: lmo-zh-cn-${{ github.run_number }}
+          path: out/*.lmo
+          if-no-files-found: error
